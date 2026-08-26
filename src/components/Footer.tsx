@@ -37,11 +37,11 @@ export default function Footer() {
               <BrandLogo variant="footer" />
             </Link>
             <p className="text-charcoal-light text-xs leading-relaxed max-w-xs font-semibold">
-              Senior Shopify Architect building blazing fast, custom theme configurations and custom Liquid code to scale DTC store conversions.
+              Senior Shopify Developer specializing in Shopify Plus, custom apps, checkout extensions, and high-performance ecommerce storefronts.
             </p>
             <div className="flex items-center gap-2 pt-1">
               <a
-                href="https://www.linkedin.com/in/hafiz-farhan-ahmad"
+                href="https://www.linkedin.com/in/hafiz-farhan-051b60303/"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-white border border-gray-border flex items-center justify-center text-charcoal hover:bg-shopify-forest hover:text-white transition-all shadow-sm"
@@ -50,7 +50,7 @@ export default function Footer() {
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
               <a
-                href="https://github.com/hafizfarhanahmad"
+                href="https://github.com/Hfarhan007"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-white border border-gray-border flex items-center justify-center text-charcoal hover:bg-shopify-forest hover:text-white transition-all shadow-sm"
@@ -150,7 +150,7 @@ export default function Footer() {
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-3.5 h-3.5 text-shopify-forest" />
                   <a href="tel:+923454449994" className="hover:text-shopify-forest transition-colors">
-                    +92 345 4449994
+                    +92 345 444 9994
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
@@ -175,7 +175,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-gray-border flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-charcoal-light font-bold uppercase tracking-wider">
-          <p>© {new Date().getFullYear()} Hafiz Farhan Ahmad. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Hafiz Farhan. All Rights Reserved.</p>
           <div className="flex gap-5">
             <Link href="#projects" onClick={(e) => handleScrollTo(e, "projects")} className="hover:text-shopify-forest transition-colors">
               Terms & Conditions

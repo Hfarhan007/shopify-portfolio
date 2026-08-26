@@ -15,8 +15,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Hafiz Farhan Ahmad | Senior Shopify Web Developer & eCommerce Expert",
-  description: "Premium Shopify developer specializing in custom theme design, custom Liquid section development, conversion rate optimization (CRO), speed optimization, and Shopify Plus solutions.",
+  title: "Hafiz Farhan | Senior Shopify Developer",
+  description: "Senior Shopify Developer specializing in Shopify Plus, Liquid, custom apps, checkout extensions, React, and Node.js ecommerce systems.",
   keywords: [
     "Shopify Developer",
     "Shopify Expert",
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     "React Frontend Developer",
     "Custom Liquid",
     "DTC Brands Shopify Developer",
-    "Hafiz Farhan Ahmad"
+    "Hafiz Farhan"
   ],
-  authors: [{ name: "Hafiz Farhan Ahmad" }],
-  creator: "Hafiz Farhan Ahmad",
+  authors: [{ name: "Hafiz Farhan" }],
+  creator: "Hafiz Farhan",
   metadataBase: new URL("https://hafizfarhanahmad.com"),
   alternates: {
     canonical: "/",
@@ -53,21 +53,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://hafizfarhanahmad.com",
-    title: "Hafiz Farhan Ahmad | Senior Shopify Web Developer & eCommerce Expert",
+    title: "Hafiz Farhan | Senior Shopify Developer",
     description: "Premium Shopify developer specializing in custom theme design, custom Liquid development, conversion rate optimization (CRO), speed optimization, and Shopify Plus solutions.",
-    siteName: "Hafiz Farhan Ahmad Portfolio",
+    siteName: "Hafiz Farhan Portfolio",
     images: [
       {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Hafiz Farhan Ahmad - Shopify Developer",
+        alt: "Hafiz Farhan - Senior Shopify Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hafiz Farhan Ahmad | Senior Shopify Web Developer",
+    title: "Hafiz Farhan | Senior Shopify Developer",
     description: "Build high-converting Shopify stores with customized theme sections, Liquid optimizations, and blazing fast performance.",
     images: ["/profile.jpg"],
     creator: "@HafizFarhanAhmad",
@@ -91,7 +91,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              "name": "Hafiz Farhan Ahmad",
+              "name": "Hafiz Farhan",
               "image": "https://hafizfarhanahmad.com/profile.jpg",
               "description": "Senior Shopify Web Developer specializing in custom theme design, Liquid development, speed optimization, and Shopify Plus solutions.",
               "url": "https://hafizfarhanahmad.com",
@@ -102,9 +102,8 @@ export default function RootLayout({
                 "addressCountry": "PK"
               },
               "sameAs": [
-                "https://github.com/hafizfarhanahmad",
-                "https://www.linkedin.com/in/hafiz-farhan-ahmad",
-                "https://www.instagram.com/hafizfarhan.shopify/"
+                "https://github.com/Hfarhan007",
+                "https://www.linkedin.com/in/hafiz-farhan-051b60303/"
               ]
             })
           }}

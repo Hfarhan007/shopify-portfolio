@@ -26,12 +26,34 @@ import CaseStudy from "@/components/CaseStudy";
 import ProjectSlider from "@/components/ProjectSlider";
 
 const trustBadges = [
-  "Shopify Theme Development",
-  "Custom Liquid",
-  "Online Store 2.0",
-  "Speed Optimization",
-  "Mobile First",
-  "Conversion Focused"
+  "Shopify Plus Architecture",
+  "Custom App Development",
+  "Checkout UI Extensions",
+  "Node.js Backends",
+  "Core Web Vitals",
+  "Developer Mentoring"
+];
+
+const stats = [
+  { value: "6+", label: "Years Experience" },
+  { value: "30+", label: "Shopify Stores Delivered" },
+  { value: "25%+", label: "Average Conversion Lift" },
+  { value: "10+", label: "Performance Optimization Projects" },
+];
+
+const skillGroups = [
+  { title: "Shopify & Ecommerce", skills: ["Shopify Plus", "Shopify Liquid", "Shopify Theme Development", "Shopify Custom Apps", "Shopify CLI", "Checkout UI Extensions", "Cart Transform API", "Shopify Metafields", "Shopify Webhooks", "Shopify REST API", "Shopify GraphQL API", "AJAX Cart Development", "Third-party App Integrations", "Payment Gateway Integrations", "Custom Pricing Logic", "Product Filtering", "Ecommerce Performance Optimization"] },
+  { title: "Frontend & UI", skills: ["React.js", "Vue.js", "TypeScript", "JavaScript ES6+", "jQuery", "HTML5", "CSS3", "Tailwind CSS", "AJAX", "Responsive UI", "Accessible UI"] },
+  { title: "Backend", skills: ["Node.js", "Express.js", "REST APIs", "GraphQL", "Webhooks", "MongoDB", "JWT Authentication", "WebSockets"] },
+  { title: "Performance, SEO & Tools", skills: ["Core Web Vitals", "Lighthouse Optimization", "Shopify Speed Optimization", "SEO Optimization", "Conversion Rate Optimization", "Liquid Rendering Optimization", "Image Optimization", "Critical CSS", "JavaScript Optimization", "Git", "GitHub", "Docker", "CI/CD Pipelines", "Postman", "Jest", "Cypress", "Jira", "Agile / Scrum"] },
+];
+
+const experience = [
+  { role: "Lead Shopify Developer", company: "Ecom Tech Solution", date: "January 2021 – Present", place: "Remote · Full-Time", points: ["Architect and deliver Shopify Plus solutions for international ecommerce clients.", "Build complete stores, custom themes and functionality, app integrations, and backend API systems.", "Improve Core Web Vitals, SEO, storefront performance, and conversion rates.", "Integrate Shopify apps, payment gateways, webhooks, and external APIs.", "Lead code reviews and mentor junior Shopify developers."] },
+  { role: "Shopify Developer", company: "Pixel Crafters", date: "January 2018 – December 2020", place: "Remote · Full-Time", points: ["Developed and customized Shopify themes for ecommerce brands across multiple industries.", "Built custom cart logic, filtering systems, promotions, and interactive storefront features.", "Developed responsive Shopify interfaces with Liquid, JavaScript, AJAX, HTML, CSS, and jQuery.", "Optimized Shopify stores for performance and mobile responsiveness.", "Built the Laudi Vidni custom handbag configurator."] },
+  { role: "Associate Shopify Developer", company: "Code Verse", date: "January 2018 – December 2020", place: "Remote · Full-Time", points: ["Improved Shopify storefront usability, navigation, and ecommerce user experience.", "Customized navigation, search, product, collection, and checkout experiences.", "Conducted conversion-focused improvements and A/B testing.", "Optimized product and collection pages for SEO."] },
+  { role: "Senior Full Stack Developer", company: "Pixel", date: "January 2016 – December 2017", place: "Remote · Full-Time", points: ["Developed Shopify apps, themes, and API integrations.", "Built Node.js backend systems for ecommerce workflows.", "Worked on order management, inventory synchronization, and custom checkout functionality.", "Integrated payment gateways, shipping providers, CRMs, and third-party services."] },
+  { role: "Junior Web Developer", company: "Desync Labs", date: "January 2015 – December 2015", place: "Lahore, Pakistan · On-site", points: ["Assisted with Shopify theme customization and storefront development.", "Supported bug fixing, QA testing, and feature implementation.", "Developed practical skills in Shopify Liquid, JavaScript, HTML, and CSS."] },
 ];
 
 const marqueeLogos = [
@@ -174,16 +196,12 @@ export default function Home() {
 
   // Filter key featured projects to render in alternating layout in the exact requested order
   const featuredSlugs = [
-    "article",
-    "represent",
-    "rare-beauty",
-    "kith",
-    "silk-and-snow",
-    "ridge-wallet",
-    "mvmt",
-    "huel",
-    "pura-vida",
-    "the-million-roses"
+    "laudi-vidni",
+    "keller-international",
+    "performance-optimization-suite",
+    "custom-shopify-app",
+    "ecommerce-admin-dashboard",
+    "inventory-management-system"
   ];
   const featuredList = featuredSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -275,14 +293,14 @@ export default function Home() {
                   <div className="relative w-full h-full rounded-3xl overflow-hidden border border-gray-border shadow-xl bg-white select-none">
                     <img
                       src="/profile.jpg"
-                      alt="Hafiz Farhan Ahmad Profile"
+                      alt="Hafiz Farhan Profile"
                       className="object-cover w-full h-full grayscale-[2%] hover:grayscale-0 transition-all duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent pointer-events-none" />
                     <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white">
                       <div className="flex flex-col text-left">
-                        <span className="text-sm font-extrabold font-heading tracking-tight">Hafiz Farhan Ahmad</span>
-                        <span className="text-[10px] text-shopify-green font-bold uppercase tracking-wider">Shopify Architect</span>
+                        <span className="text-sm font-extrabold font-heading tracking-tight">Hafiz Farhan</span>
+                        <span className="text-[10px] text-shopify-green font-bold uppercase tracking-wider">Senior Shopify Developer</span>
                       </div>
                       <Award className="w-5 h-5 text-shopify-green" />
                     </div>
@@ -301,7 +319,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-bg border border-gray-border text-[10px] font-black uppercase tracking-wider text-charcoal shadow-sm"
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-shopify-forest animate-pulse-slow" />
-                  Premium Shopify Expert
+                  Shopify Plus · Node.js · React · Liquid
                 </motion.div>
 
                 {/* Headline Drops From Top */}
@@ -312,7 +330,7 @@ export default function Home() {
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                     className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-charcoal"
                   >
-                    Shopify Developer Building{" "}
+                    Senior Shopify Developer Building{" "}
                     <span className="text-gradient-shopify block sm:inline">
                       High-Converting
                     </span>{" "}
@@ -326,7 +344,7 @@ export default function Home() {
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
                     className="text-charcoal-light text-sm sm:text-base leading-relaxed max-w-2xl font-bold"
                   >
-                    I build fast, mobile-first Shopify stores with custom Liquid sections, clean theme architecture, conversion-focused layouts, and optimized performance.
+                    Senior Shopify Developer specializing in high-performance storefronts, Shopify Plus solutions, custom apps, checkout extensions, API integrations, and ecommerce backend systems.
                   </motion.p>
                 </div>
 
@@ -350,7 +368,15 @@ export default function Home() {
                     onClick={(e) => handleScrollTo(e, "#contact")}
                     className="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-white border border-gray-border hover:border-shopify-forest hover:bg-gray-bg text-charcoal font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                   >
-                    Get Consultation
+                    Contact Me
+                  </a>
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-white border border-gray-border hover:border-shopify-forest text-charcoal font-bold text-xs uppercase tracking-wider flex items-center justify-center shadow-sm"
+                  >
+                    Download Resume
                   </a>
                   <a
                     href="https://wa.me/923454449994"
@@ -400,6 +426,17 @@ export default function Home() {
               </span>
             ))}
           </Marquee>
+        </section>
+
+        <section className="py-12 bg-white border-b border-gray-border">
+          <div className="custom-container grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="p-5 rounded-2xl bg-gray-bg/40 border border-gray-border text-center shadow-sm">
+                <strong className="font-heading text-2xl sm:text-3xl text-shopify-forest">{stat.value}</strong>
+                <span className="block mt-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-charcoal-light">{stat.label}</span>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* --- ALTERNATING FEATURED WORK SECTION --- */}
@@ -574,23 +611,68 @@ export default function Home() {
           <div className="custom-container max-w-4xl text-left space-y-6">
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="w-20 h-20 rounded-2xl overflow-hidden border border-gray-border shadow-sm relative flex-shrink-0">
-                <img src="/profile.jpg" alt="Hafiz Farhan Ahmad" className="object-cover w-full h-full" />
+                <img src="/profile.jpg" alt="Hafiz Farhan" className="object-cover w-full h-full" />
               </div>
               <div className="space-y-2">
                 <span className="text-shopify-forest font-extrabold text-[9px] uppercase tracking-widest block">
-                  Lead Engineer
+                  Senior Shopify Developer
                 </span>
                 <h3 className="font-heading font-extrabold text-xl text-charcoal">
-                  Hafiz Farhan Ahmad
+                  Hafiz Farhan
                 </h3>
                 <p className="text-charcoal-light text-xs sm:text-sm leading-relaxed max-w-xl font-semibold">
-                  Dedicated software developer specializing in custom Liquid template layouts. Coding custom swatches, slides menus, and AJAX dynamic drawers to improve transaction entries.
+                  Senior Shopify Developer with 6+ years of experience building, optimizing, and scaling ecommerce storefronts and custom applications for international clients.
+                  <span className="block mt-2">Specialized in Shopify Plus, Liquid, custom themes, Shopify apps, checkout extensions, API integrations, and Node.js backend systems, with experience in team leadership, developer mentoring, code reviews, and production-ready delivery.</span>
                 </p>
               </div>
             </div>
             <div className="pt-4 border-t border-gray-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[9px] text-charcoal-light font-extrabold uppercase tracking-wider">
-              <span>COMSATS University Lahore — BS Software Engineering (2023 - 2027)</span>
-              <span>Available for direct developer contracts</span>
+              <span>University of the Punjab — BS Computer Science + BS Mathematics — Graduated 2017</span>
+              <span>Full-time Remote · Contract & Permanent · Available Immediately</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="py-24 sm:py-32 scroll-mt-24 bg-white border-b border-gray-border">
+          <div className="custom-container space-y-16">
+            <div className="text-center space-y-3.5 max-w-2xl mx-auto">
+              <span className="text-shopify-forest font-black text-[10px] uppercase tracking-widest block">Career</span>
+              <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal tracking-tight">Professional Experience</h2>
+            </div>
+            <div className="max-w-4xl mx-auto space-y-5">
+              {experience.map((job, idx) => (
+                <motion.article key={`${job.company}-${job.role}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.05 }} className="p-6 sm:p-8 rounded-2xl border border-gray-border bg-white shadow-sm text-left">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+                    <div><h3 className="font-heading font-extrabold text-lg text-charcoal">{job.role}</h3><p className="text-shopify-forest text-xs font-black uppercase tracking-wider">{job.company}</p></div>
+                    <div className="sm:text-right text-[10px] font-bold text-charcoal-light"><p>{job.date}</p><p>{job.place}</p></div>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-charcoal-light font-semibold leading-relaxed">
+                    {job.points.map((point) => <li key={point} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-shopify-forest flex-shrink-0 mt-0.5" /><span>{point}</span></li>)}
+                  </ul>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="py-24 sm:py-32 scroll-mt-24 bg-gray-bg/25 border-b border-gray-border">
+          <div className="custom-container space-y-16">
+            <div className="text-center space-y-3.5 max-w-2xl mx-auto">
+              <span className="text-shopify-forest font-black text-[10px] uppercase tracking-widest block">Technical Skills</span>
+              <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal tracking-tight">Shopify & Full-Stack Expertise</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {skillGroups.map((group) => (
+                <div key={group.title} className="p-6 sm:p-8 rounded-2xl bg-white border border-gray-border shadow-sm text-left">
+                  <h3 className="font-heading font-extrabold text-sm uppercase tracking-wider text-charcoal mb-5">{group.title}</h3>
+                  <div className="flex flex-wrap gap-2">{group.skills.map((skill) => <span key={skill} className="px-3 py-1.5 rounded-lg bg-gray-bg border border-gray-border text-[10px] font-bold text-charcoal-light">{skill}</span>)}</div>
+                </div>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[{ title: "Shopify Theme Development", issuer: "Shopify Partner Academy" }, { title: "Shopify App Development", issuer: "Coursera" }, { title: "Ecommerce Fundamentals", issuer: "LinkedIn Learning" }].map((cert) => (
+                <div key={cert.title} className="p-6 rounded-2xl bg-white border border-gray-border shadow-sm"><Award className="w-5 h-5 text-shopify-forest mb-3" /><h3 className="font-heading font-extrabold text-sm text-charcoal">{cert.title}</h3><p className="text-xs text-charcoal-light mt-1">{cert.issuer}</p></div>
+              ))}
             </div>
           </div>
         </section>
@@ -682,12 +764,15 @@ export default function Home() {
                   <div className="space-y-2.5">
                     <p className="flex items-center gap-2.5">
                       <span className="w-6 h-6 rounded bg-gray-bg border border-gray-border flex items-center justify-center text-xs shadow-sm">📧</span>
-                      hfarhan00786@gmail.com
+                      <a href="mailto:hfarhan00786@gmail.com" className="hover:text-shopify-forest">hfarhan00786@gmail.com</a>
                     </p>
                     <p className="flex items-center gap-2.5">
                       <span className="w-6 h-6 rounded bg-gray-bg border border-gray-border flex items-center justify-center text-xs shadow-sm">💬</span>
-                      +92 345 4449994 (WhatsApp Line)
+                      <a href="tel:+923454449994" className="hover:text-shopify-forest">+92 345 444 9994</a>
                     </p>
+                    <p className="flex items-center gap-2.5"><span className="w-6 h-6 rounded bg-gray-bg border border-gray-border flex items-center justify-center text-xs shadow-sm">⌖</span>Lahore, Pakistan</p>
+                    <p className="flex items-center gap-2.5"><span className="w-6 h-6 rounded bg-gray-bg border border-gray-border flex items-center justify-center text-xs shadow-sm">↗</span><a href="https://github.com/Hfarhan007" target="_blank" rel="noreferrer" className="hover:text-shopify-forest">github.com/Hfarhan007</a></p>
+                    <p className="flex items-center gap-2.5"><span className="w-6 h-6 rounded bg-gray-bg border border-gray-border flex items-center justify-center text-xs shadow-sm">in</span><a href="https://www.linkedin.com/in/hafiz-farhan-051b60303/" target="_blank" rel="noreferrer" className="hover:text-shopify-forest">https://www.linkedin.com/in/hafiz-farhan-051b60303/</a></p>
                   </div>
                 </div>
 
@@ -713,8 +798,8 @@ export default function Home() {
         {/* --- STICKY BOTTOM MOBILE CTA BAR --- */}
         <div className="fixed bottom-0 left-0 right-0 z-30 lg:hidden px-4 py-3.5 bg-white/95 border-t border-gray-border backdrop-blur flex items-center justify-between shadow-lg">
           <div className="flex flex-col text-left">
-            <span className="text-[10px] text-shopify-forest font-extrabold uppercase tracking-wider">Hafiz Farhan Ahmad</span>
-            <span className="text-[8px] text-charcoal-light font-semibold">Shopify Expert</span>
+            <span className="text-[10px] text-shopify-forest font-extrabold uppercase tracking-wider">Hafiz Farhan</span>
+            <span className="text-[8px] text-charcoal-light font-semibold">Senior Shopify Developer</span>
           </div>
           <div className="flex items-center gap-2">
             <a

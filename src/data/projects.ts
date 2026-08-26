@@ -18,6 +18,54 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    name: "Laudi Vidni", slug: "laudi-vidni", category: "Custom Handbag Configurator", industry: "Fashion", url: "https://laudividni.com", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Built a real-time Shopify handbag configurator allowing customers to personalize materials, colors, linings, and hardware without a page reload.",
+    tech: ["Shopify", "Liquid", "JavaScript", "AJAX", "Metafields API", "HTML5", "CSS3", "jQuery"], features: ["Material & Color Selection", "Real-time Customization", "Responsive Experience"],
+    problem: "Customers needed an intuitive way to personalize handbags before purchasing.", solution: "Built an AJAX-driven product-page configurator using Shopify Liquid and metafields.", results: "Real-time customization without page reloads", performance: "—", color: "#8B5E3C"
+  },
+  {
+    name: "Keller International", slug: "keller-international", category: "Salon Furniture Ecommerce", industry: "Furniture", url: "https://keller4salon.com", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Built a complete Shopify ecommerce platform for barbershops, salons, spas, and professional trade customers.",
+    tech: ["Shopify", "Liquid", "JavaScript", "HTML5", "CSS3", "jQuery"], features: ["Product Filtering", "Bulk Ordering", "B2B User Experience"],
+    problem: "Professional buyers needed a structured ecommerce experience for salon furniture and equipment.", solution: "Built custom collections, filtering, bulk ordering, SEO, and Shopify performance optimizations.", results: "Complete B2B-oriented ecommerce platform", performance: "—", color: "#243447"
+  },
+  {
+    name: "Ecommerce Performance Optimization", slug: "performance-optimization-suite", category: "Performance Case Study", industry: "Electronics", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Conducted Lighthouse and Core Web Vitals audits across 10+ Shopify stores and implemented storefront performance optimizations.",
+    tech: ["Shopify", "Liquid", "JavaScript", "Lighthouse", "CSS3", "Image Optimization"], features: ["LCP & CLS Optimization", "Critical CSS", "Checkout Friction Reduction"],
+    problem: "Shopify storefronts needed measurable improvements to mobile performance and conversion.", solution: "Optimized Liquid rendering, critical CSS, images, JavaScript bundles, landing pages, product pages, and checkout flows.", results: "Average mobile PageSpeed: 48 → 84 | Average conversion improvement: 25%+", performance: "84", color: "#008060"
+  },
+  {
+    name: "Custom Shopify App", slug: "custom-shopify-app", category: "Feature & Integration Platform", industry: "Electronics", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Developed custom Shopify applications for requirements beyond standard Shopify and App Store functionality.",
+    tech: ["Shopify CLI", "Node.js", "Express.js", "REST APIs", "Webhooks", "React.js"], features: ["Custom Pricing Rules", "Third-party Integrations", "Automated Order Workflows"],
+    problem: "Business workflows required functionality unavailable in standard Shopify features.", solution: "Built product gating, pricing rules, webhook handling, data synchronization, and backend integrations.", results: "Custom business workflows and integrations", performance: "—", color: "#5C6AC4"
+  },
+  {
+    name: "Multi-Store Shopify Development", slug: "multi-store-shopify-development", category: "Ecom Tech Solution", industry: "Fashion", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Built and customized Shopify themes and applications for multiple client stores with a focus on performance, SEO, maintainability, and conversion-oriented UX.",
+    tech: ["Shopify Plus", "Shopify CLI", "Liquid", "Node.js", "React.js", "JavaScript", "HTML5", "CSS3"], features: ["Reusable Liquid Components", "Performance Optimization", "Code Reviews"],
+    problem: "Multiple client storefronts required scalable, maintainable Shopify implementations.", solution: "Delivered Shopify Plus customization, reusable theme components, code reviews, and ecommerce UX optimization.", results: "Multi-store theme development and optimization", performance: "—", color: "#008060"
+  },
+  {
+    name: "Ecommerce Admin Dashboard", slug: "ecommerce-admin-dashboard", category: "Full-Stack Platform", industry: "Electronics", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Built a full-stack ecommerce administration dashboard for products, orders, inventory, analytics, and real-time operations.",
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "WebSockets", "Chart.js", "Tailwind CSS"], features: ["Multi-role Authentication", "Real-time Order Status", "10,000+ Records"],
+    problem: "Ecommerce teams needed centralized operational management at scale.", solution: "Implemented role-based access, WebSocket updates, analytics, and server-side pagination.", results: "Support for 10,000+ records", performance: "—", color: "#2563EB"
+  },
+  {
+    name: "Inventory Management System", slug: "inventory-management-system", category: "Full-Stack Platform", industry: "Electronics", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
+    desc: "Developed a full-stack multi-warehouse inventory management platform with reporting and role-based access.",
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Nodemailer", "Tailwind CSS"], features: ["Multi-warehouse Stock", "Low-stock Notifications", "CSV Reporting"],
+    problem: "Inventory teams needed role-aware stock, supplier, and warehouse management.", solution: "Built product, supplier, permission, notification, and reporting workflows.", results: "Admin, Warehouse Staff, and Viewer permissions", performance: "—", color: "#0F766E"
+  },
+  ...[
+    ["Free The Roots", "free-the-roots", "https://freetheroots.com"],
+    ["Maniac Nails", "maniac-nails", "https://maniac-nails.com"],
+    ["Starfire Direct", "starfire-direct", "https://starfiredirect.com"],
+    ["Aden Sports", "aden-sports", "https://aden-sports.com"],
+  ].map(([name, slug, url]) => ({ name, slug, category: "Shopify Ecommerce", industry: "Fashion", url, desktopPath: "", mobilePath: "", logoPath: "", desc: "Shopify ecommerce development and customization project.", tech: ["Shopify"], features: ["Shopify Development", "Ecommerce Customization"], problem: "", solution: "Shopify ecommerce development and customization.", results: "", performance: "—", color: "#008060" })),
   // --- FASHION & APPAREL ---
   {
     name: "Gymshark",

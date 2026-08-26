@@ -72,14 +72,14 @@ export default function BrandLogo({ variant = "navbar" }: BrandLogoProps) {
               isFooter ? "text-base" : "text-sm sm:text-base"
             }`}
           >
-            Hafiz Farhan Ahmad
+            Hafiz Farhan
           </span>
           <span
             className={`font-sans font-black uppercase tracking-wider text-shopify-forest pt-0.5 ${
               isFooter ? "text-[8px]" : "text-[8px] sm:text-[9px]"
             }`}
           >
-            Shopify Developer
+            Senior Shopify Developer
           </span>
         </div>
       )}
