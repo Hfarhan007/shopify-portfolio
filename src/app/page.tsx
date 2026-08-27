@@ -9,7 +9,8 @@ import {
   Award,
   Code,
   Layers,
-  CheckCircle2
+  CheckCircle2,
+  Droplets
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -25,20 +26,11 @@ import ProjectGallery from "@/components/ProjectGallery";
 import CaseStudy from "@/components/CaseStudy";
 import ProjectSlider from "@/components/ProjectSlider";
 
-const trustBadges = [
-  "Shopify Plus Architecture",
-  "Custom App Development",
-  "Checkout UI Extensions",
-  "Node.js Backends",
-  "Core Web Vitals",
-  "Developer Mentoring"
-];
-
 const stats = [
-  { value: "6+", label: "Years Experience" },
-  { value: "30+", label: "Shopify Stores Delivered" },
-  { value: "25%+", label: "Average Conversion Lift" },
-  { value: "10+", label: "Performance Optimization Projects" },
+  { value: "6+", label: "Years Experience", icon: Code, tone: "text-teal-700 bg-teal-50", cardHover: "hover:border-teal-600 hover:bg-teal-50/60 hover:shadow-teal-900/10", iconHover: "group-hover:!bg-teal-600 group-hover:border-teal-600", valueHover: "group-hover:text-teal-700" },
+  { value: "30+", label: "Shopify Stores Delivered", icon: Droplets, tone: "text-indigo-500 bg-indigo-50", cardHover: "hover:border-indigo-500 hover:bg-indigo-50/60 hover:shadow-indigo-900/10", iconHover: "group-hover:!bg-indigo-500 group-hover:border-indigo-500", valueHover: "group-hover:text-indigo-600" },
+  { value: "25%+", label: "Average Conversion Lift", icon: Layers, tone: "text-orange-500 bg-orange-50", cardHover: "hover:border-orange-500 hover:bg-orange-50/60 hover:shadow-orange-900/10", iconHover: "group-hover:!bg-orange-500 group-hover:border-orange-500", valueHover: "group-hover:text-orange-600" },
+  { value: "10+", label: "Performance Projects", icon: Zap, tone: "text-emerald-600 bg-emerald-50", cardHover: "hover:border-emerald-500 hover:bg-emerald-50/60 hover:shadow-emerald-900/10", iconHover: "group-hover:!bg-emerald-500 group-hover:border-emerald-500", valueHover: "group-hover:text-emerald-600" },
 ];
 
 const skillGroups = [
@@ -199,9 +191,7 @@ export default function Home() {
     "laudi-vidni",
     "keller-international",
     "performance-optimization-suite",
-    "custom-shopify-app",
-    "ecommerce-admin-dashboard",
-    "inventory-management-system"
+    "custom-shopify-app"
   ];
   const featuredList = featuredSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -388,24 +378,24 @@ export default function Home() {
                   </a>
                 </motion.div>
 
-                {/* Trust Badges Grid (Appear One-by-One) */}
+                {/* Professional impact replaces the former capabilities list */}
                 <div className="w-full pt-6 border-t border-gray-border">
-                  <span className="text-[9px] font-black text-charcoal-light uppercase tracking-widest block mb-4">Core Capabilities</span>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-3.5 gap-x-6 w-full">
-                    {trustBadges.map((bullet, idx) => (
-                      <motion.div
-                        key={bullet}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.4, delay: 0.3 + idx * 0.05 }}
-                        className="flex items-center gap-2 text-xs font-bold text-charcoal"
-                      >
-                        <span className="w-4.5 h-4.5 rounded-full bg-shopify-forest/10 text-shopify-forest flex items-center justify-center text-[10px] font-black flex-shrink-0">
-                          ✔
-                        </span>
-                        <span>{bullet}</span>
-                      </motion.div>
-                    ))}
+                  <div className="p-4 rounded-2xl bg-gray-bg/40 border border-gray-border shadow-sm">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="text-[9px] font-black uppercase tracking-[0.18em] text-charcoal-light">Professional Impact</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-shopify-forest/10 text-shopify-forest text-[8px] font-black tracking-wider">Verified Results</span>
+                    </div>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      {stats.map((stat) => {
+                        const StatIcon = stat.icon;
+                        return (
+                          <div key={stat.label} className={`group p-3 rounded-xl bg-white border border-gray-border shadow-sm flex items-start gap-2 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md cursor-default ${stat.cardHover}`}>
+                            <span className={`w-7 h-7 rounded-lg border border-transparent flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:!text-white group-hover:scale-110 group-hover:shadow-sm ${stat.tone} ${stat.iconHover}`}><StatIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" /></span>
+                            <span><strong className={`font-heading text-xs sm:text-sm text-charcoal block transition-colors duration-300 ${stat.valueHover}`}>{stat.value}</strong><span className="block mt-0.5 text-[8px] font-semibold leading-snug text-charcoal-light">{stat.label}</span></span>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -426,17 +416,6 @@ export default function Home() {
               </span>
             ))}
           </Marquee>
-        </section>
-
-        <section className="py-12 bg-white border-b border-gray-border">
-          <div className="custom-container grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="p-5 rounded-2xl bg-gray-bg/40 border border-gray-border text-center shadow-sm">
-                <strong className="font-heading text-2xl sm:text-3xl text-shopify-forest">{stat.value}</strong>
-                <span className="block mt-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-charcoal-light">{stat.label}</span>
-              </div>
-            ))}
-          </div>
         </section>
 
         {/* --- ALTERNATING FEATURED WORK SECTION --- */}
@@ -534,6 +513,37 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="py-20 sm:py-24 bg-white border-b border-gray-border">
+          <div className="custom-container space-y-10">
+            <div className="text-center space-y-3 max-w-3xl mx-auto">
+              <span className="text-shopify-forest font-black text-[10px] uppercase tracking-widest block">Supporting Full-Stack Work</span>
+              <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-charcoal tracking-tight">Ecommerce Systems Beyond the Storefront</h2>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {[
+                {
+                  title: "Ecommerce Admin Dashboard",
+                  tech: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "WebSockets", "Chart.js", "Tailwind CSS"],
+                  features: ["Product management", "Order tracking", "Inventory control", "Role-based authentication", "Analytics", "Real-time order updates", "Server-side pagination", "10,000+ record support"],
+                },
+                {
+                  title: "Inventory Management System",
+                  tech: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Nodemailer", "Tailwind CSS"],
+                  features: ["Product catalog", "Multi-warehouse inventory", "Supplier management", "Automated low-stock alerts", "Role-based permissions", "CSV reporting"],
+                },
+              ].map((project) => (
+                <motion.article key={project.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="p-6 sm:p-8 rounded-2xl bg-white border border-gray-border shadow-sm text-left transition-all duration-300 hover:border-shopify-forest/40 hover:shadow-md hover:-translate-y-0.5">
+                  <h3 className="font-heading font-extrabold text-base sm:text-lg text-charcoal">{project.title}</h3>
+                  <p className="mt-2 text-[9px] sm:text-[10px] font-bold text-shopify-forest font-mono leading-relaxed">{project.tech.join(" · ")}</p>
+                  <div className="flex flex-wrap gap-2 mt-5">
+                    {project.features.map((feature) => <span key={feature} className="px-3 py-1.5 rounded-lg bg-gray-bg/50 border border-gray-border text-[9px] font-semibold text-charcoal-light">{feature}</span>)}
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* --- WORKFLOW TIMELINE SECTION --- */}
         <section id="workflow" className="py-24 sm:py-32 scroll-mt-24 relative bg-gray-bg/40 border-b border-gray-border">
           <div className="custom-container space-y-16">
@@ -627,30 +637,44 @@ export default function Home() {
               </div>
             </div>
             <div className="pt-4 border-t border-gray-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[9px] text-charcoal-light font-extrabold uppercase tracking-wider">
-              <span>University of the Punjab — BS Computer Science + BS Mathematics — Graduated 2017</span>
               <span>Full-time Remote · Contract & Permanent · Available Immediately</span>
             </div>
           </div>
         </section>
 
-        <section id="experience" className="py-24 sm:py-32 scroll-mt-24 bg-white border-b border-gray-border">
-          <div className="custom-container space-y-16">
-            <div className="text-center space-y-3.5 max-w-2xl mx-auto">
-              <span className="text-shopify-forest font-black text-[10px] uppercase tracking-widest block">Career</span>
-              <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal tracking-tight">Professional Experience</h2>
+        <section id="experience" className="py-20 sm:py-24 scroll-mt-24 bg-white border-b border-gray-border">
+          <div className="custom-container space-y-8">
+            <div className="text-left space-y-2">
+              <span className="text-shopify-forest font-black text-[9px] uppercase tracking-widest block">Professional Experience</span>
+              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-charcoal tracking-tight">Shopify &amp; Ecommerce Leadership</h2>
             </div>
-            <div className="max-w-4xl mx-auto space-y-5">
+            <div className="space-y-4">
               {experience.map((job, idx) => (
-                <motion.article key={`${job.company}-${job.role}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.05 }} className="p-6 sm:p-8 rounded-2xl border border-gray-border bg-white shadow-sm text-left">
+                <motion.article key={`${job.company}-${job.role}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.05 }} className="p-5 sm:p-6 rounded-2xl border border-gray-border bg-white shadow-sm text-left">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-                    <div><h3 className="font-heading font-extrabold text-lg text-charcoal">{job.role}</h3><p className="text-shopify-forest text-xs font-black uppercase tracking-wider">{job.company}</p></div>
-                    <div className="sm:text-right text-[10px] font-bold text-charcoal-light"><p>{job.date}</p><p>{job.place}</p></div>
+                    <div><h3 className="font-heading font-extrabold text-sm sm:text-base text-charcoal">{job.role}</h3><p className="text-shopify-forest text-[10px] font-black">{job.company}</p></div>
+                    <div className="sm:text-right text-[8px] font-bold uppercase tracking-wider text-charcoal-light"><p>{job.date}</p><p className="normal-case tracking-normal mt-0.5">{job.place}</p></div>
                   </div>
-                  <ul className="space-y-2 text-xs sm:text-sm text-charcoal-light font-semibold leading-relaxed">
-                    {job.points.map((point) => <li key={point} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-shopify-forest flex-shrink-0 mt-0.5" /><span>{point}</span></li>)}
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2 text-[10px] sm:text-[11px] text-charcoal-light font-semibold leading-relaxed">
+                    {job.points.map((point) => <li key={point} className="flex gap-2"><span className="text-shopify-forest font-black">•</span><span>{point}</span></li>)}
                   </ul>
                 </motion.article>
               ))}
+            </div>
+            <div className="pt-6 border-t border-gray-border grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-5 sm:p-6 rounded-2xl border border-gray-border bg-white shadow-sm text-left">
+                <span className="text-shopify-forest font-black text-[8px] uppercase tracking-widest">Education</span>
+                <h3 className="font-heading font-extrabold text-sm text-charcoal mt-3">BS Computer Science + BS Mathematics</h3>
+                <p className="text-[10px] text-charcoal-light mt-1">University of the Punjab · Lahore, Pakistan · 2017</p>
+              </div>
+              <div className="p-5 sm:p-6 rounded-2xl border border-gray-border bg-white shadow-sm text-left">
+                <span className="text-shopify-forest font-black text-[8px] uppercase tracking-widest">Certifications</span>
+                <ul className="mt-3 space-y-2 text-[10px] text-charcoal-light font-semibold">
+                  <li>Shopify Theme Development · Shopify Partner Academy</li>
+                  <li>Shopify App Development · Coursera</li>
+                  <li>Ecommerce Fundamentals · LinkedIn Learning</li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -667,11 +691,6 @@ export default function Home() {
                   <h3 className="font-heading font-extrabold text-sm uppercase tracking-wider text-charcoal mb-5">{group.title}</h3>
                   <div className="flex flex-wrap gap-2">{group.skills.map((skill) => <span key={skill} className="px-3 py-1.5 rounded-lg bg-gray-bg border border-gray-border text-[10px] font-bold text-charcoal-light">{skill}</span>)}</div>
                 </div>
-              ))}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[{ title: "Shopify Theme Development", issuer: "Shopify Partner Academy" }, { title: "Shopify App Development", issuer: "Coursera" }, { title: "Ecommerce Fundamentals", issuer: "LinkedIn Learning" }].map((cert) => (
-                <div key={cert.title} className="p-6 rounded-2xl bg-white border border-gray-border shadow-sm"><Award className="w-5 h-5 text-shopify-forest mb-3" /><h3 className="font-heading font-extrabold text-sm text-charcoal">{cert.title}</h3><p className="text-xs text-charcoal-light mt-1">{cert.issuer}</p></div>
               ))}
             </div>
           </div>

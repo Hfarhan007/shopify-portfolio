@@ -25,8 +25,9 @@ export default function DeviceMockup({
   const mobileRef = useRef<HTMLImageElement>(null);
 
   // Use local project path if provided, fallback to Microlink API screenshot builder
-  const finalDesktopSrc = desktopPath || `https://api.microlink.io/?url=${encodeURIComponent(storeUrl)}&screenshot=true&embed=screenshot.url&viewport.width=1280&viewport.height=800&viewport.deviceScaleFactor=1`;
-  const finalMobileSrc = mobilePath || `https://api.microlink.io/?url=${encodeURIComponent(storeUrl)}&screenshot=true&embed=screenshot.url&viewport.width=375&viewport.height=812&viewport.isMobile=true&viewport.deviceScaleFactor=1.5`;
+  const hasLiveUrl = storeUrl.startsWith("http://") || storeUrl.startsWith("https://");
+  const finalDesktopSrc = desktopPath || (hasLiveUrl ? `https://api.microlink.io/?url=${encodeURIComponent(storeUrl)}&screenshot=true&embed=screenshot.url&viewport.width=1280&viewport.height=800&viewport.deviceScaleFactor=1` : "");
+  const finalMobileSrc = mobilePath || (hasLiveUrl ? `https://api.microlink.io/?url=${encodeURIComponent(storeUrl)}&screenshot=true&embed=screenshot.url&viewport.width=375&viewport.height=812&viewport.isMobile=true&viewport.deviceScaleFactor=1.5` : "");
 
   // Fix React onLoad event listener bug for already cached images
   useEffect(() => {
@@ -55,7 +56,7 @@ export default function DeviceMockup({
           </div>
           {/* Address URL */}
           <div className="flex-grow max-w-xs mx-auto px-3 py-0.5 rounded-md bg-white border border-gray-border text-[9px] font-mono text-charcoal-light flex items-center justify-between shadow-inner">
-            <span className="truncate">{storeUrl.replace("https://", "").replace("www.", "")}</span>
+            <span className="truncate">{hasLiveUrl ? storeUrl.replace("https://", "").replace("www.", "") : "Shopify + Full-Stack Project"}</span>
             <span className="text-[7px] text-[#008060] font-bold">🔒 Secure</span>
           </div>
           <div className="w-10" />
@@ -64,22 +65,22 @@ export default function DeviceMockup({
         {/* Browser screenshot container */}
         <div className="flex-grow bg-white relative overflow-hidden flex items-center justify-center">
           {/* Fallback card shown underneath the image */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center space-y-2 p-6 text-center bg-white z-0">
-            <span className="text-xl animate-float">🛍️</span>
-            <h5 className="font-heading font-extrabold text-xs text-charcoal">{storeName}</h5>
-            <span className="text-[8px] uppercase tracking-wider text-charcoal-light font-bold">Desktop View</span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center space-y-3 p-6 text-center bg-gradient-to-br from-white to-gray-bg z-0">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black shadow-sm" style={{ backgroundColor: primaryColor }}>&lt;/&gt;</div>
+            <h5 className="font-heading font-extrabold text-xs text-charcoal max-w-[80%]">{storeName}</h5>
+            <span className="text-[8px] uppercase tracking-wider text-shopify-forest font-black">Shopify Ecommerce Project</span>
           </div>
 
-          <img
+          {finalDesktopSrc && <img
             ref={desktopRef}
             src={finalDesktopSrc}
             alt={`${storeName} Desktop Screenshot`}
             onLoad={() => setDesktopLoaded(true)}
-            onError={() => setDesktopLoaded(true)}
+            onError={(event) => { event.currentTarget.style.display = "none"; setDesktopLoaded(false); }}
             className={`w-full h-full object-cover object-top bg-white relative z-10 transition-opacity duration-500 ${
               desktopLoaded ? "opacity-100" : "opacity-0"
             }`}
-          />
+          />}
         </div>
       </div>
 
@@ -93,20 +94,21 @@ export default function DeviceMockup({
           {/* Phone screenshot container */}
           <div className="flex-grow bg-white relative overflow-hidden flex items-center justify-center">
             {/* Fallback card shown underneath the image */}
-            <div className="absolute inset-0 flex items-center justify-center bg-white z-0 text-xs">
-              📱
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-white to-gray-bg z-0 text-xs p-2 text-center">
+              <span className="font-black text-shopify-forest">HF</span>
+              <span className="text-[7px] font-bold text-charcoal leading-tight">{storeName}</span>
             </div>
 
-            <img
+            {finalMobileSrc && <img
               ref={mobileRef}
               src={finalMobileSrc}
               alt={`${storeName} Mobile Screenshot`}
               onLoad={() => setMobileLoaded(true)}
-              onError={() => setMobileLoaded(true)}
+              onError={(event) => { event.currentTarget.style.display = "none"; setMobileLoaded(false); }}
               className={`w-full h-full object-cover object-top bg-white relative z-10 transition-opacity duration-500 ${
                 mobileLoaded ? "opacity-100" : "opacity-0"
               }`}
-            />
+            />}
           </div>
         </div>
       </div>

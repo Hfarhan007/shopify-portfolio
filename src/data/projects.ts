@@ -48,18 +48,6 @@ export const projects: Project[] = [
     tech: ["Shopify Plus", "Shopify CLI", "Liquid", "Node.js", "React.js", "JavaScript", "HTML5", "CSS3"], features: ["Reusable Liquid Components", "Performance Optimization", "Code Reviews"],
     problem: "Multiple client storefronts required scalable, maintainable Shopify implementations.", solution: "Delivered Shopify Plus customization, reusable theme components, code reviews, and ecommerce UX optimization.", results: "Multi-store theme development and optimization", performance: "—", color: "#008060"
   },
-  {
-    name: "Ecommerce Admin Dashboard", slug: "ecommerce-admin-dashboard", category: "Full-Stack Platform", industry: "Electronics", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
-    desc: "Built a full-stack ecommerce administration dashboard for products, orders, inventory, analytics, and real-time operations.",
-    tech: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "WebSockets", "Chart.js", "Tailwind CSS"], features: ["Multi-role Authentication", "Real-time Order Status", "10,000+ Records"],
-    problem: "Ecommerce teams needed centralized operational management at scale.", solution: "Implemented role-based access, WebSocket updates, analytics, and server-side pagination.", results: "Support for 10,000+ records", performance: "—", color: "#2563EB"
-  },
-  {
-    name: "Inventory Management System", slug: "inventory-management-system", category: "Full-Stack Platform", industry: "Electronics", url: "#contact", desktopPath: "", mobilePath: "", logoPath: "",
-    desc: "Developed a full-stack multi-warehouse inventory management platform with reporting and role-based access.",
-    tech: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Nodemailer", "Tailwind CSS"], features: ["Multi-warehouse Stock", "Low-stock Notifications", "CSV Reporting"],
-    problem: "Inventory teams needed role-aware stock, supplier, and warehouse management.", solution: "Built product, supplier, permission, notification, and reporting workflows.", results: "Admin, Warehouse Staff, and Viewer permissions", performance: "—", color: "#0F766E"
-  },
   ...[
     ["Free The Roots", "free-the-roots", "https://freetheroots.com"],
     ["Maniac Nails", "maniac-nails", "https://maniac-nails.com"],
